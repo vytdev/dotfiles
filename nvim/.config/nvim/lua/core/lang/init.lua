@@ -38,6 +38,6 @@ vim.lsp.config('*', {
 
 -- load ls-specific configs
 require'core.lang.ls-clangd'
-require'core.lang.ls-ts_ls'
+require'core.lang.ls-tsc'
 require'core.lang.ls-jsonls'
 require'core.lang.ls-rust_analyzer'
