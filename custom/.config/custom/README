@@ -1,7 +1,0 @@
-Environment customization stuff.
-
-  .profile -> ~/.config/custom/login.sh
-      motd.sh*
-
-  .bashrc -> ~/.config/custom/interactive.sh
-      prompt.sh*
