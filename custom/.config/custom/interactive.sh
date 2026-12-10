@@ -11,7 +11,7 @@ esac
 HISTSIZE=5000
 HISTFILESIZE=10000
 HISTCONTROL=ignoredups:erasedups
-HISTIGNORE='ls:cd:pwd:exit:clear:ll:lt:l'
+HISTIGNORE='ls:cd:pwd:exit:clear:l:la:ll'
 shopt -s histappend
 
 # GPG needs terminal
@@ -39,8 +39,8 @@ alias ....='cd ../../..'
 
 # ls aliases
 alias l='ls -lFhv --group-directories-first'
-alias ll='ls -alFhv --group-directories-first'
-alias lt='ls -trlFh'
+alias la='ls -alFhv --group-directories-first'
+alias ll='ls -trlFh'
 
 # hot git cmds
 alias gs='git status'
