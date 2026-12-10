@@ -1,24 +1,31 @@
-local o = vim.o
 local opt = vim.opt
 
 
--- misc
-o.mouse = 'a'
-o.clipboard = 'unnamedplus'
-o.termguicolors = true
-o.shell = os.getenv('SHELL') or '/usr/bin/bash'
+opt.mouse = 'a'
+opt.clipboard = 'unnamedplus'
+opt.termguicolors = true
+opt.shell = os.getenv('SHELL') or '/usr/bin/bash'
 -- opt.shortmess:append('sI')  -- disable startup screen
 
-o.updatetime = 250
-o.timeoutlen = 500
-o.splitkeep = 'screen'
+opt.updatetime = 250
+opt.timeoutlen = 500
+opt.splitkeep = 'screen'
 opt.fillchars = { eob = ' ' }
 
-o.ignorecase = true
-o.smartcase = true
+opt.ignorecase = true
+opt.smartcase = true
+
+opt.swapfile = true
+opt.undofile = true
+
+opt.expandtab = true
+opt.smartindent = true
+opt.shiftwidth = 2
+opt.tabstop = 2
+opt.softtabstop = 2
 
 
--- window-local
+-- active-buffer-dependent
 vim.api.nvim_create_autocmd('BufWinEnter', {
   callback = function()
     local wo = vim.wo
@@ -33,25 +40,6 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
     -- cursorline
     wo.cursorline = is_file
     wo.cursorlineopt = 'number'
-  end
-})
-
-
--- buffer-local
-vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
-  callback = function()
-    local bo = vim.bo
-    local is_file = bo.buftype == ''
-
-    bo.swapfile = is_file
-    bo.undofile = is_file
-
-    -- indentation
-    bo.expandtab = is_file
-    bo.smartindent = is_file
-    bo.shiftwidth = 2
-    bo.tabstop = 2
-    bo.softtabstop = 2
   end
 })
 
