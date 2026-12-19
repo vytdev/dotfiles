@@ -21,13 +21,4 @@ return {
     lazy = false,
     build = ':TSUpdate',
   },
-
-  -- autopairs [](){}
-  {
-    'windwp/nvim-autopairs',
-    event = 'InsertEnter',
-    opts = {
-      disable_filetype = { 'vim' },
-    }
-  }
 }

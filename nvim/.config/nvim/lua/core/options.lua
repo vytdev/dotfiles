@@ -41,7 +41,7 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
 
     -- cursorline
     wo.cursorline = is_file
-    wo.cursorlineopt = 'number'
+    wo.cursorlineopt = 'both'
   end
 })
 
