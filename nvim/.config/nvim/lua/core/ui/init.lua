@@ -14,8 +14,7 @@ function _G.__render_statusline()
   win_state[winid].bufid = vim.api.nvim_win_get_buf(winid)
   win_state[winid].active_win = winid == vim.api.nvim_get_current_win()
 
-  local hl = '%#Comment#'   -- make it look muted
-  return hl .. StatusLine:render(win_state[winid])
+  return StatusLine:render(win_state[winid])
 end
 
 

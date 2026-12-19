@@ -2,13 +2,11 @@ return {
 
   'nvim-tree/nvim-web-devicons',
 
-  -- colorscheme
   {
     'catppuccin/nvim',
     name = 'catppuccin',
     priority = 1000,
-    lazy = false,
-    config = function() require'core.theme' end,
+    opts = { no_italic = true },
   },
 
   -- default lsp configs
@@ -33,10 +31,9 @@ return {
     config = function() require'core.lang.autocomp' end,
     dependencies = {
       'hrsh7th/cmp-nvim-lsp-signature-help',
-      'hrsh7th/cmp-buffer',
       'hrsh7th/cmp-nvim-lsp',
-      'hrsh7th/cmp-nvim-lua',
-      'https://codeberg.org/FelipeLema/cmp-async-path.git',
+      'hrsh7th/cmp-path',
+      'hrsh7th/cmp-buffer',
     }
   },
 

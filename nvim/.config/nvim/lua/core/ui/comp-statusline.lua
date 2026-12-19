@@ -14,7 +14,6 @@ local ReadOnly = function(state)
   return vim.bo[state.bufid].readonly and '󰌾 ' or ''
 end
 
-local ViMode = require 'core.ui.comp-vimode'.ViMode
 local Diagnostics = require'core.ui.comp-diagnostics'.Diagnostics
 
 local FileName = '%f '          -- filename
@@ -27,15 +26,12 @@ local FileType = '%y '          -- [type]
 
 -- Default status line.
 local DefaultLine = comp.Component:new{
-  ViMode,
   FileName,
   Modified,
   ReadOnly,
   Space,
   Diagnostics,
-
-  Align,
-
+  Align,    -- mid
   Ruler,
   Space,
   BufNr,
@@ -43,22 +39,16 @@ local DefaultLine = comp.Component:new{
 
 -- Other stuff.
 local OtherLine = comp.Component:new{
-  ViMode,
   FileBaseName,
   FileType,
-
-  Align,
-
+  Align,    -- mid
   BufNr,
 }
 
 -- For terminal buffers.
 local TerminalLine = comp.Component:new{
-  ViMode,
   '[Terminal]',
-
-  Align,
-
+  Align,    -- mid
   BufNr,
 }
 

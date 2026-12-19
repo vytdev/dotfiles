@@ -1,19 +1,17 @@
 local M = {}
 
 
-local utils = require'core.utils'
-
-
 -- Component class.
 -- @class Component
 -- @field redraw
 -- Can be:
 -- - 'always': Always set the dirty flag. (default)
--- - 'ignore': Don't draw.
--- - 'static': Set dirty flag once.
+-- - 'no':     Don't draw.
+-- - 'once':   Set dirty flag once.
 -- - autocmd:  Array of event names with optional pattern/callback.
 -- @field dirty Whether redraw is needed.
-local Component = utils.class()
+local Component = setmetatable({}, nil)
+Component.__index = Component
 M.Component = Component
 
 
@@ -33,10 +31,10 @@ end
 -- @param state The drawing state object.
 -- @return The final ui string.
 function Component:render(state)
-  -- 'ignore': do not draw
-  if self.redraw == 'ignore' then
+  -- 'no': do not draw
+  if self.redraw == 'no' then
     return '' end
-  -- 'always'/'static'/autocmd
+  -- 'always'/'once'/autocmd
   if self.redraw == 'always' then
     self.dirty = true end
   local ui = self:draw(state)
@@ -65,7 +63,7 @@ end
 
 -- Prevent autocmd duplicates every reload.
 local redraw_aug = vim.api.nvim_create_augroup(
-    '__numsqx_ui_redraw_handlers', { clear = true })
+    '__vytdev_ui_redraw_handlers', { clear = true })
 
 -- Set new redraw rules.
 -- @param rules The redraw rules.
@@ -75,7 +73,7 @@ function Component:set_redraw(rules)
     vim.api.nvim_del_autocmd(self._curr_redraw_autocmd)
   end
   self.redraw = rules
-  -- str rules: always, static, ignore
+  -- str rules: always, once, no
   if type(rules) == 'string' then
     return self end
   -- we want indexed entries

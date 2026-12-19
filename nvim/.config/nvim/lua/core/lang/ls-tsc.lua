@@ -1,9 +1,4 @@
 -- JavaScript, Typescript
---
--- install:
---
---   npm install -g typescript-language-server
-
 
 vim.lsp.config('tsc', {
   cmd = {

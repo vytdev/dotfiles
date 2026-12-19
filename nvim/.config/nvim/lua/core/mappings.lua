@@ -1,8 +1,5 @@
--- inspired by nvchad's defaults!
-
 local map = vim.keymap.set
 
-map('i', 'jk', '<esc>')
 map('n', '<esc>', '<cmd>noh<cr>')
 
 -- terminal stuff

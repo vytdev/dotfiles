@@ -24,15 +24,7 @@ require'lazy'.setup{
 
   -- do not load plugins immediately by default
   defaults = { lazy = true },
-  -- colorscheme that will be used when installing plugins
-  install = { colorscheme = { 'catppuccin' } },
-
-  ui = {
-    icons = {
-      loaded = '󰄳 ',
-      not_loaded = '󰄰 ',
-    }
-  },
+  install = { colorscheme =  { 'catppuccin-nvim' } },
 
   performance = {
     rtp = {

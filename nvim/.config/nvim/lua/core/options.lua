@@ -1,6 +1,8 @@
 local opt = vim.opt
 
 
+vim.cmd.colorscheme'catppuccin-nvim'
+
 opt.mouse = 'a'
 opt.clipboard = 'unnamedplus'
 opt.termguicolors = true
