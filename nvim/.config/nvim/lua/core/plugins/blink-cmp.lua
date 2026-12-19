@@ -1,7 +1,7 @@
 return {
   'saghen/blink.cmp',
   branch = 'main',
-  event = 'InsertEnter',
+  event = { 'InsertEnter', 'CmdlineEnter' },
 
   dependencies = {
     'saghen/blink.lib',
@@ -35,6 +35,18 @@ return {
     },
 
     signature = { enabled = true },
+
+    -- disable cmdline completion when typing shell command
+    sources = {
+      providers = {
+        cmdline = {
+          enabled = function()
+            return vim.fn.getcmdtype() ~= ':' or
+                   not vim.fn.getcmdline():match("^[%%0-9,'<>%-]*!")
+          end
+        }
+      }
+    },
 
     fuzzy = { implementation = 'prefer_rust_with_warning' },
   },
