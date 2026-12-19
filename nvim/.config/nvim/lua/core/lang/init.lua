@@ -27,7 +27,6 @@ end
 
 -- lsp capabilities (i.e., send suggestions to auto-complete)
 local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
 
 -- setup global config
 vim.lsp.config('*', {
