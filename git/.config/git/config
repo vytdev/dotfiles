@@ -3,7 +3,7 @@
 	name = Vincent Yanzee J. Tan
 	signingkey = E6583BB5B9B4C4FA!
 [core]
-	excludesfile = /home/numsqx/.config/git/ignore
+	excludesfile = ~/.config/git/ignore
 [commit]
 	gpgsign = true
 [tag]
